@@ -11,7 +11,7 @@ CSE 4552: Computer Graphics and Multimedia Systems
 
 - [K. M. Abesh Ahsan](https://github.com/abeshahsan)
 - [Anika Farzana](https://github.com/Ani445)
-- [Sayema Amin](https://github.com/SayemaSaj)
+- [Sayemah Amin](https://github.com/SayemaSaj)
 
 ## Build and Run
 
