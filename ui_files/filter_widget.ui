@@ -117,21 +117,21 @@ font-size: 14px;
 
 
 #add_new_filter_button {
-    background-color: #3498db; /* Button background color */
+    background-color: #8270ef; /* Button background color */
     color: #ffffff; /* Button text color */
     padding: 8px 16px; /* Padding around the button text */
-    border: 1px solid #2980b9; /* Button border color and thickness */
-    border-radius: 4px; /* Border radius to make it slightly rounded */
+    border: 1px solid #6f5ce0; /* Button border color and thickness */
+    border-radius: 6px; /* Border radius to make it slightly rounded */
 }
 
 #add_new_filter_button:hover {
-    background-color: #2980b9; /* Button background color on hover */
-    border: 1px solid #3498db; /* Button border color on hover */
+    background-color: #6f5ce0; /* Button background color on hover */
+    border: 1px solid #8270ef; /* Button border color on hover */
 }
 
 #add_new_filter_button:pressed {
-    background-color: #21618c; /* Button background color when pressed */
-    border: 1px solid #1b4f72; /* Button border color when pressed */
+    background-color: #5a48c8; /* Button background color when pressed */
+    border: 1px solid #4a3ab0; /* Button border color when pressed */
 }
 
 QPushButton{

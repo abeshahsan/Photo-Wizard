@@ -31,6 +31,10 @@ class UI_MainWindow(QMainWindow):
 
         """Some necessary variables needed for canvas. Initializing with None now. will need later."""
         self.scene = QGraphicsScene()
+        # Hint on the empty canvas; replaced when an image is opened.
+        hint = self.scene.addText("Open an image to start:  File → Open  (Ctrl+O)")
+        hint.setDefaultTextColor(QColor("#9a9a9a"))
+        hint.setFont(QFont("Arial", 13))
         self.canvas.setScene(self.scene)
         self.adjust_widget = None
         self.filter_widget = None

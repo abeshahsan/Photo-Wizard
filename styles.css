@@ -21,9 +21,48 @@
     font-size: 14px;
 } */
 
+/* Buttons: one look everywhere. Light lavender with dark text; Save is the
+   one filled accent button, Cancel is outlined. */
+QPushButton {
+    background-color: #e5e1fc;
+    color: #1e1a3c;
+    border: 1px solid #c9c3f3;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-family: arial;
+    font-size: 13px;
+}
+
 QPushButton:hover {
-    border: 1px solid #4fa5f8;
-    background-color: #4fa5f8;
+    background-color: #d2cdf7;
+    border-color: #a39ee0;
+}
+
+QPushButton:pressed {
+    background-color: #b2b0d8;
+    border-color: #938fc4;
+}
+
+#save_button {
+    background-color: #8270ef;
+    color: #ffffff;
+    border-color: #8270ef;
+}
+
+#save_button:hover {
+    background-color: #6f5ce0;
+    border-color: #6f5ce0;
+}
+
+#cancel_button {
+    background-color: transparent;
+    color: #e6e6e6;
+    border: 1px solid #5a5a5a;
+}
+
+#cancel_button:hover {
+    background-color: #333333;
+    border-color: #7a7a7a;
 }
 
 #blur_container {

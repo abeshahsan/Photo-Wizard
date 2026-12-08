@@ -26,6 +26,9 @@ class UI_EditToolbarWidget(QWidget):
         self.cancel_button.setFixedWidth(120)
         self.save_button.setFixedWidth(120)
 
+        # Doodle is not connected to anything yet; hide it until it works.
+        self.doodle_button.hide()
+
 
 if __name__ == "__main__":
     app = QApplication([])
