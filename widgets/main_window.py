@@ -24,6 +24,9 @@ class UI_MainWindow(QMainWindow):
         """Loading necessary objects from the loaded ui."""
         # The canvas is to hold the image to be shown on the screen.
         self.canvas = self.findChild(QGraphicsView, 'canvas')
+        # The photo is scaled to fit, so scroll bars only showed as a stray strip.
+        self.canvas.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.canvas.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.editor_container = self.findChild(QHBoxLayout, 'editor_container')
         self.horizontalLayout_3 = self.findChild(QHBoxLayout, 'horizontalLayout_3')
         self.cancel_button = self.findChild(QPushButton, 'cancel_button')
@@ -195,6 +198,12 @@ class UI_MainWindow(QMainWindow):
                                             self.scene_pixmap.height())
         self.crop_rubber_band.show()
 
+    def refit_crop_rubberband(self):
+        # After rotate or mirror the photo changes shape: fit the selection to it again.
+        if self.crop_rubber_band and self.crop_rubber_band.isVisible():
+            self.remove_crop_rubberband()
+            self.add_crop_rubberband()
+
     def remove_crop_rubberband(self):
         if self.crop_rubber_band:
             self.crop_rubber_band.close()
@@ -279,16 +288,19 @@ class UI_MainWindow(QMainWindow):
         self.canvas_controller.scene_image = image_operations.mirror_lr(self.canvas_controller.scene_image)
         self.canvas_controller.original_image = self.canvas_controller.scene_image
         self.update_canvas()
+        self.refit_crop_rubberband()
 
     def event_clicked_on_mirror_ud_button(self):
         self.canvas_controller.scene_image = image_operations.mirror_ud(self.canvas_controller.scene_image)
         self.canvas_controller.original_image = self.canvas_controller.scene_image
         self.update_canvas()
+        self.refit_crop_rubberband()
 
     def event_clicked_on_rotate_button(self):
         self.canvas_controller.scene_image = image_operations.rotate(self.canvas_controller.scene_image)
         self.canvas_controller.original_image = self.canvas_controller.scene_image
         self.update_canvas()
+        self.refit_crop_rubberband()
     
 
     def cancel_clicked_on_crop(self):

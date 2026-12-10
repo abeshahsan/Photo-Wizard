@@ -1,13 +1,13 @@
 from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QPalette, QCursor
-from PyQt6.QtWidgets import QHBoxLayout, QSizeGrip, QRubberBand, QWidget
+from PyQt6.QtGui import QPalette, QCursor, QPainter, QPen, QColor
+from PyQt6.QtWidgets import QHBoxLayout, QSizeGrip, QWidget
 
 
 class CropRubberBandWidget(QWidget):
     """
     \n The CropRubberBandWidget class inherits QWidget.
     \n It is used to crop an Image loaded into the QMainWindow.
-    \n It contains a rubber-band (QRubberBand), A QHBoxLayout with some QSizeGrip to resize the itself.
+    \n It draws the selection outline itself, and holds a QHBoxLayout with some QSizeGrip to resize the itself.
     """
 
     def __init__(self, parent=None, canvas_controller=None):
@@ -25,9 +25,6 @@ class CropRubberBandWidget(QWidget):
         layout.addWidget(QSizeGrip(self), 0, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
         layout.addWidget(QSizeGrip(self), 0, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignBottom)
 
-        # Create a Rectangle QRubberBand and make the CropRubberBandWidget as its parent
-        self.__rubber_band = QRubberBand(QRubberBand.Shape.Rectangle, self)
-
         # To manage the MouseEvents while moving or resizing of the CropRubberBandWidget
         self.mouse_event_previous_pos = None
         self.mouse_event_new_pos = None
@@ -37,8 +34,18 @@ class CropRubberBandWidget(QWidget):
         self.left, self.right, self.top, self.bottom = 0, 0, 0, 0
 
     def resizeEvent(self, event):
-        self.__rubber_band.resize(self.width(), self.height())
         self.update_crop_dimensions()
+
+    def paintEvent(self, event):
+        # The selection as an outline only: the native rubber band filled the
+        # whole photo with a translucent blue. White dashes on a dark line show
+        # on light and dark photos alike.
+        painter = QPainter(self)
+        box = self.rect().adjusted(1, 1, -2, -2)
+        painter.setPen(QPen(QColor(0, 0, 0, 160), 2))
+        painter.drawRect(box)
+        painter.setPen(QPen(QColor("white"), 2, Qt.PenStyle.DashLine))
+        painter.drawRect(box)
 
     def mousePressEvent(self, event):
         self.mouse_event_previous_pos = QCursor.pos()
@@ -70,5 +77,4 @@ class CropRubberBandWidget(QWidget):
         return self.top, self.bottom, self.right, self.left
 
     def show(self):
-        self.__rubber_band.show()
         super().show()
